@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dashboard">
+<title>Dashboard</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--fg:#141414;--fg2:#555;--line:#ddd;--accent:#1f5f3a;--accentfg:#fff;--warn:#a33;--ok:#1f7a45;--btn:#ecebe6}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0d;--card:#181818;--fg:#f4f4f4;--fg2:#b5b5b5;--line:#333;--accent:#3fa56b;--accentfg:#06140b;--warn:#ff6b6b;--ok:#4cd98a;--btn:#262626}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--fg2);font-size:17px;margin-bottom:10px}
+.chip{background:var(--btn);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--fg)}
+h1{font-size:30px;line-height:1.25;margin:4px 0 12px}
+.item{font-size:20px;font-weight:700;color:var(--fg2);margin:0}
+.ctx{font-size:19px;color:var(--fg2);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:600px){.grid.opts{grid-template-columns:1fr 1fr}}
+button{font:inherit;font-size:21px;font-weight:650;min-height:64px;border-radius:16px;border:1px solid var(--line);background:var(--btn);color:var(--fg);padding:12px 14px;cursor:pointer;touch-action:manipulation}
+button.primary{background:var(--accent);color:var(--accentfg);border-color:transparent}
+button:disabled{opacity:.55}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.row3 button{font-size:19px;min-height:60px}
+textarea,input[type=password]{width:100%;font:inherit;font-size:21px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+textarea{min-height:92px;resize:vertical}
+label{display:block;font-weight:650;margin:20px 0 8px}
+.hint{font-size:16px;color:var(--fg2);margin:8px 0 0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 12px;color:var(--fg2);font-size:16px}
+.receipt{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:19px;display:none}
+.receipt.ok{display:block;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.receipt.bad{display:block;background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.receipt a{color:inherit;font-weight:700}
+.empty{text-align:center;padding:48px 16px;font-size:24px}
+details{margin-top:22px;color:var(--fg2);font-size:17px}
+details li{margin:6px 0}
+.lock{max-width:440px;margin:12vh auto 0}
+.err{color:var(--warn);min-height:1.4em;margin:10px 0 0}
+.small{font-size:15px;color:var(--fg2)}
+.linkbtn{background:none;border:none;min-height:0;padding:0;font-size:16px;color:var(--fg2);text-decoration:underline;font-weight:400}
+</style>
+</head>
+<body>
+<main id="app">
+  <form class="lock card" id="lock" autocomplete="on">
+    <h1>Dashboard</h1>
+    <input type="text" name="username" value="david" autocomplete="username" hidden>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label style="font-weight:400;display:flex;gap:10px;align-items:center;margin-top:14px"><input id="remember" type="checkbox" style="width:26px;height:26px"> Keep me signed in on this device</label>
+    <div style="margin-top:16px"><button class="primary" style="width:100%" id="unlock">Open</button></div>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</main>
+<script id="payload" type="application/json">{"v":1,"iter":600000,"salt":"/MIUOUA8UnQAoYj5Htmyzw==","iv":"Z9BhPo0IZc2U+Ky/","ct":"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"}</script>
+<script>
+"use strict";
+(function(){
+const P = JSON.parse(document.getElementById("payload").textContent);
+const LS = "rrdash:";
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const ub64 = u => btoa(String.fromCharCode.apply(null, new Uint8Array(u)));
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+async function deriveKey(pw){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(P.salt), iterations:P.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, true, ["decrypt"]);
+}
+async function decryptWith(key){
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(P.iv)}, key, b64(P.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function tryRemembered(){
+  const raw = localStorage.getItem(LS + "k:" + P.salt);
+  if (!raw) return null;
+  try { const k = await crypto.subtle.importKey("raw", b64(raw), {name:"AES-GCM"}, false, ["decrypt"]); return await decryptWith(k); }
+  catch(e){ localStorage.removeItem(LS + "k:" + P.salt); return null; }
+}
+$("lock").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const btn = $("unlock"); btn.disabled = true; $("err").textContent = "Opening…";
+  try {
+    const key = await deriveKey($("pw").value);
+    const data = await decryptWith(key);
+    if ($("remember").checked) localStorage.setItem(LS + "k:" + P.salt, ub64(await crypto.subtle.exportKey("raw", key)));
+    $("pw").value = "";
+    start(data);
+  } catch(e){ $("err").textContent = "That password didn't work. Try again."; btn.disabled = false; }
+});
+tryRemembered().then(d => { if (d) start(d); });
+
+// ---------- dashboard ----------
+let D = null, idx = 0;
+const local = {
+  get(){ try { return JSON.parse(localStorage.getItem(LS + "local") || "{}"); } catch(e){ return {}; } },
+  set(o){ localStorage.setItem(LS + "local", JSON.stringify(o)); }
+};
+function hidden(c, now){
+  const L = local.get()[c.id];
+  if (L && L.kind === "answered") return true;
+  if (L && L.until && Date.parse(L.until) > now) return true;
+  if (c.until && Date.parse(c.until) > now) return true;
+  return false;
+}
+function queue(){ const now = Date.now(); return D.cards.filter(c => !hidden(c, now)); }
+function tomorrow7(){
+  // 7:00 AM America/Denver tomorrow (MST/MDT handled by trying both offsets)
+  const fmt = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Denver",year:"numeric",month:"2-digit",day:"2-digit"});
+  const t = new Date(Date.now() + 86400000), ymd = fmt.format(t);
+  for (const off of ["-07:00","-06:00"]) { const d = new Date(ymd + "T07:00:00" + off);
+    const h = new Intl.DateTimeFormat("en-US",{timeZone:"America/Denver",hour:"numeric",hour12:false}).format(d);
+    if (parseInt(h,10) === 7) return d; }
+  return new Date(ymd + "T07:00:00-07:00");
+}
+const whenLabel = d => d.toLocaleString("en-US",{timeZone:"America/Denver",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) + " MT";
+
+function mailtoFor(msg){
+  const subject = "Dashboard answer: " + msg.card_id + ": " + msg.choice;
+  const body = "From David's dashboard\n\nCard: " + msg.card_id + " (" + msg.item + ")\nAnswer: " + msg.choice + (msg.note ? "\nNote: " + msg.note : "") + "\nAt: " + msg.at + "\n";
+  return "mailto:" + encodeURIComponent(D.fallbackEmail) + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+}
+async function deliver(msg){
+  const W = D.webhook;
+  if (!W || !W.url) return {ok:false, reason:"not-wired"};
+  try {
+    const r = await fetch(W.url, {method:"POST", headers:{"Content-Type":"application/json","Authorization":"Bearer " + W.key, "X-Automation-Key": W.key}, body: JSON.stringify(msg), cache:"no-store", credentials:"omit", referrerPolicy:"no-referrer"});
+    return r.ok ? {ok:true} : {ok:false, reason:"http " + r.status};
+  } catch(e){ return {ok:false, reason:"blocked"}; }
+}
+function remember(id, rec){ const o = local.get(); o[id] = rec; local.set(o); }
+function pending(){ return local.get(); }
+
+async function answer(c, choice, kind){
+  const note = ($("note") && $("note").value || "").trim();
+  if (choice === null) { if (!note) { $("note").focus(); return; } choice = "My answer"; }
+  const at = new Date().toISOString();
+  const msg = {card_id:c.id, item:c.item, choice, note, kind, at, source:"dashboard-web"};
+  document.querySelectorAll("#card button").forEach(b => b.disabled = true);
+  const rc = $("receipt"); rc.className = "receipt ok"; rc.textContent = "Sending…";
+  const res = await deliver(msg);
+  let until = null;
+  if (kind === "tomorrow") until = tomorrow7();
+  if (kind === "snooze") until = new Date(Date.now() + 3*86400000);
+  const rec = until ? {kind, until: until.toISOString(), at} : {kind:"answered", at};
+  if (res.ok) {
+    remember(c.id, rec);
+    rc.textContent = until ? "Sent to SKIPPY. Back " + whenLabel(until) + "." : "Sent to SKIPPY.";
+    setTimeout(render, 1200);
+  } else {
+    rec.unsent = msg; remember(c.id, rec);
+    rc.className = "receipt bad";
+    rc.innerHTML = (res.reason === "not-wired" ? "One more tap: " : "Couldn't reach SKIPPY directly. ") +
+      '<a id="mail" href="' + esc(mailtoFor(msg)) + '">Email this answer to SKIPPY</a>, then press Send.' +
+      '<div style="margin-top:12px"><button class="primary" id="nextbtn" style="width:100%">Next card</button></div>';
+    $("mail").addEventListener("click", () => { const o = local.get(); if (o[c.id]) { delete o[c.id].unsent; o[c.id].emailed = new Date().toISOString(); local.set(o); } });
+    $("nextbtn").disabled = false; $("nextbtn").addEventListener("click", render);
+  }
+}
+
+function start(data){
+  D = data; document.title = "Dashboard";
+  render();
+  setInterval(() => { if (document.visibilityState === "visible" && !document.activeElement.matches("textarea")) render(); }, 60000);
+}
+function render(){
+  const q = queue();
+  if (idx >= q.length) idx = 0;
+  const app = $("app");
+  const unsent = Object.entries(pending()).filter(([,v]) => v.unsent);
+  let h = '<div class="top"><span>Updated ' + esc(D.refreshed) + '</span><button class="linkbtn" id="lockbtn">Lock</button></div>';
+  if (unsent.length) h += '<div class="receipt bad" style="display:block;margin:0 0 14px">' + unsent.length + ' answer' + (unsent.length>1?'s':'') + ' not sent yet: ' +
+     unsent.map(([id,v]) => '<a href="' + esc(mailtoFor(v.unsent)) + '">' + esc(v.unsent.item) + '</a>').join(", ") + '</div>';
+  if (!q.length) {
+    const now = Date.now(), parked = D.cards.filter(c => hidden(c, now) && !(local.get()[c.id] && local.get()[c.id].kind === "answered"));
+    const nextBack = parked.map(c => Math.max(Date.parse(c.until || 0) || 0, Date.parse((local.get()[c.id] || {}).until || 0) || 0)).filter(Boolean).sort()[0];
+    h += '<div class="card empty">Nothing waiting on you right now.' + (parked.length ? '<p class="small" style="margin-top:12px">' + parked.length + ' snoozed; the next one comes back ' + esc(whenLabel(new Date(nextBack))) + '.</p>' : '') + '</div>';
+  } else {
+    const c = q[idx];
+    h += '<div class="card" id="card">' +
+      '<div class="meta"><span class="chip">' + esc(c.bot) + '</span><span>' + (idx+1) + ' of ' + q.length + (q.length > 1 ? ' · next: ' + esc(q[(idx+1)%q.length].item) : '') + '</span>' + (c.deadlineLabel ? '<span>' + esc(c.deadlineLabel) + '</span>' : '') + '</div>' +
+      '<p class="item">' + esc(c.item) + '</p>' +
+      '<h1>' + esc(c.question) + '</h1>' +
+      (c.summary ? '<p class="ctx">' + esc(c.summary) + '</p>' : '') +
+      '<div class="grid opts">' + c.options.map((o,i) => '<button class="' + (i===0?'primary':'') + '" data-opt="' + i + '">' + esc(o.label) + '</button>').join("") + '</div>' +
+      '<div class="row3"><button data-k="done">Done</button><button data-k="tomorrow">Tomorrow</button><button data-k="snooze">Snooze 3 days</button></div>' +
+      '<label for="note">Or type your own answer</label><textarea id="note" placeholder="Type your own answer"></textarea>' +
+      '<div style="margin-top:10px"><button id="sendown" style="width:100%">Send my answer</button></div>' +
+      '<p class="hint">Typing here and then tapping any button sends your words with it.</p>' +
+      '<div class="receipt" id="receipt" role="status"></div>' +
+      (q.length > 1 ? '<div style="margin-top:14px;text-align:right"><button class="linkbtn" id="skip">Skip for now →</button></div>' : '') +
+      '</div>';
+  }
+  if (D.inMotion && D.inMotion.length) h += '<details><summary>Already answered or blocked (' + D.inMotion.length + ')</summary><ul>' + D.inMotion.map(m => '<li><b>' + esc(m.item) + '</b> — ' + esc(m.status) + '</li>').join("") + '</ul></details>';
+  h += '<p class="small" style="margin-top:22px">Answers go to SKIPPY. Done clears the card; Tomorrow brings it back at 7 AM MT; Snooze brings it back in 3 days.</p>';
+  app.innerHTML = h;
+  $("lockbtn").addEventListener("click", () => { Object.keys(localStorage).filter(k => k.startsWith(LS + "k:")).forEach(k => localStorage.removeItem(k)); location.reload(); });
+  if (!q.length) return;
+  const c = q[idx];
+  document.querySelectorAll("[data-opt]").forEach(b => b.addEventListener("click", () => answer(c, c.options[+b.dataset.opt].value, "option")));
+  document.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", () => answer(c, {done:"Done",tomorrow:"Tomorrow",snooze:"Snooze 3 days"}[b.dataset.k], b.dataset.k)));
+  $("sendown").addEventListener("click", () => answer(c, null, "own"));
+  if ($("skip")) $("skip").addEventListener("click", () => { idx = (idx + 1) % q.length; render(); });
+}
+})();
+</script>
+</body>
+</html>
